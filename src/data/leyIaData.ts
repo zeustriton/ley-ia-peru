@@ -281,6 +281,32 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation: "El tratamiento de datos personales para entrenar o consultar IA debe cumplir la Ley N.° 29733.",
     reference: "Principio de Protección de Datos",
   },
+  {
+    id: "q9",
+    question: "¿Cuál es el objetivo del principio de supervisión humana en sistemas de IA de alto riesgo?",
+    options: [
+      "Eliminar cualquier uso de software en empresas",
+      "Garantizar intervención y validación humana efectiva en decisiones críticas",
+      "Reemplazar al equipo legal por un chatbot",
+      "Evitar documentar los modelos",
+    ],
+    correctIndex: 1,
+    explanation: "El principio de supervisión humana asegura que una persona pueda revisar, entender y revertir decisiones críticas asistidas o automatizadas por IA.",
+    reference: "D.S. N.° 115-2025-PCM · Supervisión humana",
+  },
+  {
+    id: "q10",
+    question: "¿Qué deben asegurar las organizaciones respecto a la transparencia cuando un usuario interactúa con un sistema de IA?",
+    options: [
+      "Ocultar que se trata de IA para mejorar la experiencia",
+      "Informar de manera clara y visible que la interacción o contenido involucra IA",
+      "Compartir el código fuente completo con cualquier usuario",
+      "Solo avisar si el usuario lo solicita por carta notarial",
+    ],
+    correctIndex: 1,
+    explanation: "La transparencia y explicabilidad exigen informar de forma clara cuando una persona interactúa con un sistema de IA o consume contenido generado por ella.",
+    reference: "D.S. N.° 115-2025-PCM · Transparencia",
+  },
 ];
 
 export const SECTOR_TIMELINE: SectorTimeline[] = [

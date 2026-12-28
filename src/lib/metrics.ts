@@ -68,7 +68,12 @@ export function computeReadiness(checkedIds: readonly string[]): {
   const domains: DomainScore[] = domainNames.map((domain) => {
     const items = COMPLIANCE_CONTROLS.filter((c) => c.domain === domain);
     const completed = items.filter((c) => checkedSet.has(c.id)).length;
-    const pct = items.length === 0 ? 0 : Math.round((completed / items.length) * 100);
+    const domainTotalWeight = items.reduce((sum, c) => sum + c.weight, 0);
+    const domainEarnedWeight = items.reduce(
+      (sum, c) => (checkedSet.has(c.id) ? sum + c.weight : sum),
+      0,
+    );
+    const pct = domainTotalWeight === 0 ? 0 : Math.round((domainEarnedWeight / domainTotalWeight) * 100);
     return { domain, completed, total: items.length, percentage: pct };
   });
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { QUIZ_QUESTIONS } from "../data/leyIaData";
 import { classifyRisk, computeReadiness } from "./metrics";
 import { DEFAULT_STATE, loadAppState, STORAGE_KEY } from "./storage";
 
@@ -59,6 +60,17 @@ describe("loadAppState", () => {
       getItem: (key: string) => (key === STORAGE_KEY ? "{invalid-json" : null),
     };
     expect(loadAppState(fakeStorage)).toEqual(DEFAULT_STATE);
+  });
+
+  it("exposes 10 quiz questions matching spec.md", () => {
+    expect(QUIZ_QUESTIONS).toHaveLength(10);
+  });
+
+  it("computes weighted domain percentages consistently", () => {
+    // Gobernanza weights: gov-1=10, gov-2=8, gov-3=8 (total 26)
+    const r = computeReadiness(["gov-1"]);
+    const gov = r.domains.find((d) => d.domain === "Gobernanza");
+    expect(gov?.percentage).toBe(Math.round((10 / 26) * 100));
   });
 
   it("fails closed when schema validation fails", () => {

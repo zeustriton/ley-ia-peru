@@ -2,6 +2,8 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -118,29 +120,62 @@ export function DashboardView({ checkedControls, quizHistory }: DashboardViewPro
             Aún no has completado un cuestionario. Ve a la pestaña <strong>Cuestionario</strong> para registrar tu primera medición.
           </p>
         ) : (
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem" }}>
-              <thead>
-                <tr style={{ borderBottom: "1px solid var(--border-strong)", textAlign: "left" }}>
-                  <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>FECHA</th>
-                  <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>ACIERTOS</th>
-                  <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>RESULTADO</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...quizHistory].reverse().map((attempt) => (
-                  <tr key={attempt.id} style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td style={{ padding: "10px 6px", fontFamily: "var(--font-mono)", fontSize: "0.8rem" }}>
-                      {new Date(attempt.dateIso).toLocaleString("es-PE")}
-                    </td>
-                    <td style={{ padding: "10px 6px" }}>{attempt.score} / {attempt.total}</td>
-                    <td style={{ padding: "10px 6px", fontWeight: 600, color: attempt.percentage >= 80 ? "var(--forest)" : "var(--crimson)" }}>
-                      {attempt.percentage}%
-                    </td>
+          <div style={{ display: "grid", gap: 20 }}>
+            <div style={{ width: "100%", height: 220 }}>
+              <ResponsiveContainer>
+                <LineChart
+                  data={quizHistory.map((q, i) => ({
+                    attempt: `#${i + 1}`,
+                    pct: q.percentage,
+                  }))}
+                  margin={{ left: 0, right: 20, top: 8, bottom: 8 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e3ddd2" />
+                  <XAxis dataKey="attempt" tick={{ fill: "#14181f", fontSize: 12 }} />
+                  <YAxis domain={[0, 100]} tick={{ fill: "#6b7280", fontSize: 12 }} />
+                  <Tooltip
+                    contentStyle={{
+                      background: "#ffffff",
+                      border: "1px solid #e3ddd2",
+                      borderRadius: 6,
+                      fontSize: 12,
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="pct"
+                    name="Puntaje (%)"
+                    stroke="#8e1b24"
+                    strokeWidth={2.5}
+                    dot={{ r: 4, fill: "#8e1b24" }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem" }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--border-strong)", textAlign: "left" }}>
+                    <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>FECHA</th>
+                    <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>ACIERTOS</th>
+                    <th style={{ padding: "8px 6px", fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--ink-muted)" }}>RESULTADO</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {[...quizHistory].reverse().map((attempt) => (
+                    <tr key={attempt.id} style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td style={{ padding: "10px 6px", fontFamily: "var(--font-mono)", fontSize: "0.8rem" }}>
+                        {new Date(attempt.dateIso).toLocaleString("es-PE")}
+                      </td>
+                      <td style={{ padding: "10px 6px" }}>{attempt.score} / {attempt.total}</td>
+                      <td style={{ padding: "10px 6px", fontWeight: 600, color: attempt.percentage >= 80 ? "var(--forest)" : "var(--crimson)" }}>
+                        {attempt.percentage}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </section>
