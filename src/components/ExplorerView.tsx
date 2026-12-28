@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ShieldAlert } from "lucide-react";
 import { PRINCIPLES, RISK_TIERS } from "../data/leyIaData";
 import { classifyRisk } from "../lib/metrics";
 
@@ -17,84 +16,117 @@ export function ExplorerView() {
     processesPersonalData: personalData,
   });
 
-  const badgeClass =
-    sim.level === "prohibited" ? "badge-prohibited" : sim.level === "high" ? "badge-high" : "badge-acceptable";
+  const tagCls =
+    sim.level === "prohibited"
+      ? "tag-prohibited"
+      : sim.level === "high"
+        ? "tag-high"
+        : "tag-acceptable";
 
   return (
-    <div style={{ display: "grid", gap: 28 }}>
-      <section className="card">
-        <div className="section-header">
-          <div>
-            <p className="eyebrow">Simulador práctico</p>
-            <h2 className="section-title">¿En qué nivel de riesgo cae tu sistema de IA?</h2>
-            <p className="section-subtitle">Marca las características de tu proyecto para obtener una clasificación orientativa.</p>
-          </div>
+    <div style={{ display: "grid", gap: 48 }}>
+      <section>
+        <div className="editorial-heading-row">
+          <h2 className="editorial-h2">Clasificador orientativo de riesgo</h2>
+          <p className="editorial-meta">Evaluación preliminar de 4 criterios</p>
         </div>
-        <div className="two-col" style={{ alignItems: "start" }}>
-          <div>
-            <label className="check-item">
-              <input type="checkbox" checked={socialScoring} onChange={(e) => setSocialScoring(e.target.checked)} />
-              <span><strong>Manipulación grave, perfilado social masivo o biometría remota</strong> sin base legal tasada.</span>
+
+        <div className="split-grid">
+          <div style={{ borderTop: "1px solid var(--rule)" }}>
+            <label className="ruled-row">
+              <input
+                type="checkbox"
+                checked={socialScoring}
+                onChange={(e) => setSocialScoring(e.target.checked)}
+              />
+              <span>
+                <strong>Manipulación grave, perfilado social masivo o biometría remota</strong> sin
+                base legal tasada.
+              </span>
             </label>
-            <label className="check-item">
-              <input type="checkbox" checked={criticalRights} onChange={(e) => setCriticalRights(e.target.checked)} />
-              <span><strong>Afecta crédito, empleo, salud, educación, justicia</strong> o infraestructura crítica.</span>
+            <label className="ruled-row">
+              <input
+                type="checkbox"
+                checked={criticalRights}
+                onChange={(e) => setCriticalRights(e.target.checked)}
+              />
+              <span>
+                <strong>Afecta crédito, empleo, salud, educación, justicia</strong> o infraestructura
+                crítica.
+              </span>
             </label>
-            <label className="check-item">
-              <input type="checkbox" checked={interactsPublic} onChange={(e) => setInteractsPublic(e.target.checked)} />
-              <span><strong>Interactúa directamente con ciudadanos o clientes</strong> (ej. asistente virtual).</span>
+            <label className="ruled-row">
+              <input
+                type="checkbox"
+                checked={interactsPublic}
+                onChange={(e) => setInteractsPublic(e.target.checked)}
+              />
+              <span>
+                <strong>Interactúa directamente con ciudadanos o clientes</strong> (ej. asistente
+                virtual).
+              </span>
             </label>
-            <label className="check-item">
-              <input type="checkbox" checked={personalData} onChange={(e) => setPersonalData(e.target.checked)} />
-              <span><strong>Procesa o entrena con datos personales</strong> sujetos a la Ley N.° 29733.</span>
+            <label className="ruled-row">
+              <input
+                type="checkbox"
+                checked={personalData}
+                onChange={(e) => setPersonalData(e.target.checked)}
+              />
+              <span>
+                <strong>Procesa o entrena con datos personales</strong> sujetos a la Ley N.° 29733.
+              </span>
             </label>
           </div>
-          <div style={{ background: "var(--surface-muted)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: 20 }}>
-            <p className="kpi-label" style={{ marginBottom: 10 }}>Resultado orientativo</p>
-            <span className={`badge ${badgeClass}`} style={{ marginBottom: 12 }}>
-              <ShieldAlert size={13} /> {sim.title}
+
+          <aside className="panel-ruled">
+            <p className="editorial-meta" style={{ marginBottom: 10 }}>
+              Clasificación sugerida
+            </p>
+            <span className={`tag ${tagCls}`} style={{ marginBottom: 14 }}>
+              {sim.title}
             </span>
-            <p style={{ margin: "0 0 12px", fontSize: "0.92rem", color: "var(--ink)" }}>{sim.reason}</p>
-            <p className="kpi-label" style={{ marginBottom: 6 }}>Obligaciones principales</p>
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: "0.85rem", color: "var(--ink-secondary)" }}>
+            <p style={{ margin: "0 0 16px", fontSize: "0.94rem", color: "var(--ink)" }}>
+              {sim.reason}
+            </p>
+            <p className="editorial-meta" style={{ marginBottom: 8 }}>
+              Obligaciones clave
+            </p>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: "0.86rem", color: "var(--ink-soft)" }}>
               {RISK_TIERS.find((t) => t.level === sim.level)?.obligations.map((o) => (
-                <li key={o} style={{ marginBottom: 4 }}>{o}</li>
+                <li key={o} style={{ marginBottom: 5 }}>
+                  {o}
+                </li>
               ))}
             </ul>
-          </div>
+          </aside>
         </div>
       </section>
 
       <section>
-        <div className="section-header">
-          <div>
-            <p className="eyebrow">Guía didáctica</p>
-            <h2 className="section-title">Los 7 principios rectores</h2>
-            <p className="section-subtitle">Haz clic en cada principio para ver un ejemplo aplicado al entorno real.</p>
-          </div>
+        <div className="editorial-heading-row">
+          <h2 className="editorial-h2">Los 7 principios rectores</h2>
+          <p className="editorial-meta">Índice desplegable</p>
         </div>
-        <div style={{ display: "grid", gap: 10 }}>
+        <div>
           {PRINCIPLES.map((p) => {
             const isOpen = openId === p.id;
             return (
-              <div key={p.id} className="principle-card">
+              <div key={p.id} className="principle-row">
                 <button
                   type="button"
-                  className="principle-trigger"
+                  className="principle-btn"
                   onClick={() => setOpenId(isOpen ? "" : p.id)}
                   aria-expanded={isOpen}
                 >
-                  <div>
-                    <span className="principle-index">{p.code}</span>
-                    <span className="principle-name">{p.title}</span>
-                  </div>
-                  {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                  <span className="principle-code">{p.code}</span>
+                  <span className="principle-title">{p.title}</span>
+                  <span className="principle-toggle">{isOpen ? "−" : "+"}</span>
                 </button>
                 {isOpen && (
-                  <div className="principle-body">
-                    <p style={{ margin: "14px 0 8px", color: "var(--ink)" }}>{p.summary}</p>
+                  <div className="principle-detail">
+                    <p style={{ margin: "0 0 8px", color: "var(--ink)" }}>{p.summary}</p>
                     <p style={{ margin: 0 }}>
-                      <strong>Ejemplo práctico:</strong> {p.example}
+                      <strong>Aplicación práctica:</strong> {p.example}
                     </p>
                   </div>
                 )}

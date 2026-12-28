@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { BarChart3, BookOpen, CheckSquare, GraduationCap, Landmark } from "lucide-react";
 import { AssessmentView } from "./components/AssessmentView";
 import { DashboardView } from "./components/DashboardView";
 import { ExplorerView } from "./components/ExplorerView";
@@ -53,37 +52,42 @@ export function App() {
     }));
   }
 
-  const navItems: { id: TabId; label: string; icon: typeof Landmark }[] = [
-    { id: "overview", label: "Resumen", icon: Landmark },
-    { id: "explorer", label: "Guía y Riesgos", icon: BookOpen },
-    { id: "assessment", label: "Autoevaluación", icon: CheckSquare },
-    { id: "quiz", label: "Cuestionario", icon: GraduationCap },
-    { id: "dashboard", label: "Dashboard", icon: BarChart3 },
+  const navItems: { id: TabId; label: string }[] = [
+    { id: "overview", label: "Portada" },
+    { id: "explorer", label: "Guía y Riesgos" },
+    { id: "assessment", label: "Autoevaluación" },
+    { id: "quiz", label: "Cuestionario" },
+    { id: "dashboard", label: "Tablero" },
   ];
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <div className="brand">
-            <span className="brand-mark" aria-hidden="true" />
-            <h1 className="brand-title">Observatorio Ley IA Perú</h1>
-            <span className="brand-ref">Ley 31814 · D.S. 115-2025-PCM</span>
+      <div className="edition-strip">
+        <div className="edition-strip-inner">
+          <span>República del Perú · Marco Regulatorio de Inteligencia Artificial</span>
+          <span>Ley N.° 31814 · D.S. N.° 115-2025-PCM</span>
+        </div>
+      </div>
+
+      <header className="masthead">
+        <div className="masthead-inner">
+          <div className="masthead-top">
+            <h1 className="masthead-title">
+              Observatorio <em>Ley IA Perú</em>
+            </h1>
+            <span className="masthead-deck">Edición de consulta · 6 títulos · 36 artículos</span>
           </div>
-          <nav className="nav-tabs" aria-label="Navegación principal">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`nav-tab${activeTab === item.id ? " active" : ""}`}
-                  onClick={() => setActiveTab(item.id)}
-                >
-                  <Icon size={15} /> {item.label}
-                </button>
-              );
-            })}
+          <nav className="section-nav" aria-label="Secciones principales">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-link${activeTab === item.id ? " active" : ""}`}
+                onClick={() => setActiveTab(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
         </div>
       </header>
@@ -115,9 +119,9 @@ export function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>Observatorio Ley IA Perú — Material educativo y de referencia (no constituye asesoría legal).</span>
+          <span>Observatorio Ley IA Perú — Material educativo de referencia. No constituye asesoría legal.</span>
           <span>
-            Fuentes: Ley N.° 31814 y D.S. N.° 115-2025-PCM ·{" "}
+            Fuentes oficiales: Ley N.° 31814 y D.S. N.° 115-2025-PCM ·{" "}
             <button
               type="button"
               onClick={() => setState(DEFAULT_STATE)}
@@ -128,6 +132,7 @@ export function App() {
                 cursor: "pointer",
                 padding: 0,
                 fontSize: "inherit",
+                textDecoration: "underline",
               }}
             >
               Restablecer datos locales
