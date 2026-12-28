@@ -725,3 +725,27 @@ a:hover {
     padding-left: 0;
   }
 }
+
+/* Accessibility (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --rule: #787166;
+    --ink-muted: #2e3440;
+  }
+}

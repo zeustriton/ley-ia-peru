@@ -21,7 +21,7 @@ export const STORAGE_KEY = "observatorio-ley-ia-peru:v1";
 
 export const DEFAULT_STATE: AppState = {
   version: 1,
-  checkedControls: ["gov-1", "trans-1"],
+  checkedControls: [],
   quizHistory: [],
 };
 

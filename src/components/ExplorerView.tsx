@@ -104,8 +104,8 @@ export function ExplorerView() {
 
       <section>
         <div className="editorial-heading-row">
-          <h2 className="editorial-h2">Los 7 principios rectores</h2>
-          <p className="editorial-meta">Índice desplegable</p>
+          <h2 className="editorial-h2">Los 12 principios rectores</h2>
+          <p className="editorial-meta">Art. 7 · D.S. N.° 115-2025-PCM</p>
         </div>
         <div>
           {PRINCIPLES.map((p) => {

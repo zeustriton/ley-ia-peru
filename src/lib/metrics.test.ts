@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { QUIZ_QUESTIONS } from "../data/leyIaData";
+import { PRINCIPLES, QUIZ_QUESTIONS } from "../data/leyIaData";
 import { classifyRisk, computeReadiness } from "./metrics";
 import { DEFAULT_STATE, loadAppState, STORAGE_KEY } from "./storage";
 
@@ -60,6 +60,15 @@ describe("loadAppState", () => {
       getItem: (key: string) => (key === STORAGE_KEY ? "{invalid-json" : null),
     };
     expect(loadAppState(fakeStorage)).toEqual(DEFAULT_STATE);
+  });
+
+  it("exposes all 12 official guiding principles from Art. 7 D.S. 115-2025-PCM", () => {
+    expect(PRINCIPLES).toHaveLength(12);
+  });
+
+  it("starts a new user at 0% with no pre-seeded controls", () => {
+    expect(DEFAULT_STATE.checkedControls).toEqual([]);
+    expect(computeReadiness(DEFAULT_STATE.checkedControls).percentage).toBe(0);
   });
 
   it("exposes 10 quiz questions matching spec.md", () => {

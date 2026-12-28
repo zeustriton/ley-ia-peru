@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AssessmentView } from "./components/AssessmentView";
-import { DashboardView } from "./components/DashboardView";
 import { ExplorerView } from "./components/ExplorerView";
 import { OverviewView } from "./components/OverviewView";
 import { QuizView } from "./components/QuizView";
 import { computeReadiness } from "./lib/metrics";
 import { type AppState, DEFAULT_STATE, loadAppState, saveAppState } from "./lib/storage";
+
+const DashboardView = lazy(() =>
+  import("./components/DashboardView").then((m) => ({ default: m.DashboardView })),
+);
 
 type TabId = "overview" | "explorer" | "assessment" | "quiz" | "dashboard";
 
@@ -110,10 +113,18 @@ export function App() {
         )}
         {activeTab === "quiz" && <QuizView onCompleteQuiz={recordQuiz} />}
         {activeTab === "dashboard" && (
-          <DashboardView
-            checkedControls={state.checkedControls}
-            quizHistory={state.quizHistory}
-          />
+          <Suspense
+            fallback={
+              <p className="editorial-meta" style={{ padding: "24px 0" }}>
+                Cargando tablero…
+              </p>
+            }
+          >
+            <DashboardView
+              checkedControls={state.checkedControls}
+              quizHistory={state.quizHistory}
+            />
+          </Suspense>
         )}
       </main>
 
